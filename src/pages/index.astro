@@ -1,57 +1,21 @@
 
-<html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Início | Nextage Corporation</title>
-    <meta
-      name="description"
-      content="Conheça a Nextage Corporation e nossas soluções tecnológicas."
-    />
-  </head>
+---
+import LayoutBase from '../layouts/LayoutBase.astro';
+import { empresa } from '../data/empresa.js';
+---
 
-  <body>
-    <header>
-      <strong>Nextage Corporation</strong>
+<LayoutBase
+  titulo="Início"
+  descricao={`Bem-vindo à ${empresa.nome}. ${empresa.slogan}`}
+>
+  <section>
+    <h1>{empresa.slogan}</h1>
+    <p>{empresa.missao}</p>
+    <a href="/contato">Fale Conosco</a>
+  </section>
 
-      <nav>
-        <ul>
-          <li><a href="/">Início</a></li>
-          <li><a href="/sobre">Sobre</a></li>
-          <li><a href="/equipe">Equipe</a></li>
-          <li><a href="/contato">Contato</a></li>
-        </ul>
-      </nav>
-    </header>
-
-    <main>
-      <section>
-        <h1>Tecnologia que impulsiona o futuro.</h1>
-
-        <p>
-          A Nextage Corporation desenvolve soluções tecnológicas
-          com foco em inovação, qualidade e transformação digital.
-        </p>
-
-        <a href="/contato">Fale Conosco</a>
-      </section>
-
-      <section>
-        <h2>Nossas soluções</h2>
-
-        <p>
-          Desenvolvemos soluções para ajudar empresas a
-          modernizar processos, melhorar resultados e evoluir
-          por meio da tecnologia.
-        </p>
-      </section>
-    </main>
-
-    <footer>
-      <p>
-        &copy; 2026 Nextage Corporation.
-        Todos os direitos reservados.
-      </p>
-    </footer>
-  </body>
-</html>
+  <section>
+    <h2>Quem Atendemos</h2>
+    <p>{empresa.publicoAlvo}</p>
+  </section>
+</LayoutBase>

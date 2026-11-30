@@ -1,47 +1,46 @@
 
-<html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Contato | Nextage Corporation</title>
-  </head>
-  <body>
-    <header>
-      <strong>Nextage Corporation</strong>
-      <nav>
-        <ul>
-          <li><a href="/">Início</a></li>
-          <li><a href="/sobre">Sobre</a></li>
-          <li><a href="/equipe">Equipe</a></li>
-          <li><a href="/contato">Contato</a></li>
-        </ul>
-      </nav>
-    </header>
+---
+import LayoutBase from '../layouts/LayoutBase.astro';
+import { empresa } from '../data/empresa.js';
+---
 
-    <main>
-      <section>
-        <h1>Fale Conosco</h1>
-        <p>
-          Precisa de uma solução tecnológica para seu negócio?
-          Entre em contato com a Nextage Corporation.
-        </p>
-      </section>
+<LayoutBase
+  titulo="Fale Conosco"
+  descricao={`Entre em contato com a ${empresa.nome}.`}
+>
+  <section>
+    <h1>Fale Conosco</h1>
 
-      <section>
-        <h2>Canais de atendimento</h2>
-        <p>
-          Entre em contato com nossa equipe para conhecer
-          nossas soluções e serviços.
-        </p>
-        <p>
-          <strong>E-mail:</strong>
-          <a href="mailto:SEU-EMAIL">Entre em contato por e-mail</a>
-        </p>
-      </section>
-    </main>
+    <p>
+      Deseja construir uma solução tecnológica para o seu negócio?
+      Entre em contato com a {empresa.nome}!
+    </p>
+  </section>
 
-    <footer>
-      <p>&copy; 2026 Nextage Corporation. Todos os direitos reservados.</p>
-    </footer>
-  </body>
-</html>
+  <section>
+    <h2>Nossa Sede</h2>
+
+    <address>
+      {empresa.contato.endereco.logradouro},
+      {empresa.contato.endereco.complemento}<br />
+      {empresa.contato.endereco.bairro}<br />
+      {empresa.contato.endereco.cidadeEstado}<br />
+      CEP: {empresa.contato.endereco.cep}
+    </address>
+  </section>
+
+  <section>
+    <h2>Canais Digitais</h2>
+
+    <p>
+      <strong>E-mail:</strong>
+      <a href={`mailto:${empresa.contato.email}`}>
+        {empresa.contato.email}
+      </a>
+    </p>
+
+    <p>
+      <strong>Telefone:</strong> {empresa.contato.telefone}
+    </p>
+  </section>
+</LayoutBase>
