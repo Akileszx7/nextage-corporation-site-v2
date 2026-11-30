@@ -1,46 +1,114 @@
 
 ---
 import LayoutBase from '../layouts/LayoutBase.astro';
+import Cartao from '../components/Cartao.astro';
 import { empresa } from '../data/empresa.js';
+
+const endereco = empresa.contato.endereco;
+
+const temEndereco = Object.values(endereco).some(
+  (valor) => valor
+);
+
+const temEmail = Boolean(empresa.contato.email);
+const temTelefone = Boolean(empresa.contato.telefone);
 ---
 
 <LayoutBase
   titulo="Fale Conosco"
   descricao={`Entre em contato com a ${empresa.nome}.`}
 >
-  <section>
-    <h1>Fale Conosco</h1>
+  <section class="secao">
+    <div class="container">
+      <div class="cabecalho-secao">
+        <h1>Fale Conosco</h1>
+        <p>
+          Deseja construir uma solução tecnológica para o seu negócio?
+          Entre em contato com a {empresa.nome}!
+        </p>
+      </div>
 
-    <p>
-      Deseja construir uma solução tecnológica para o seu negócio?
-      Entre em contato com a {empresa.nome}!
-    </p>
-  </section>
+      <div class="grid-contato">
+        <Cartao>
+          <h2>Nossa Sede</h2>
 
-  <section>
-    <h2>Nossa Sede</h2>
+          {temEndereco ? (
+            <address>
+              {endereco.logradouro}
+              {endereco.complemento && `, ${endereco.complemento}`}
+              <br />
+              {endereco.bairro}
+              <br />
+              {endereco.cidadeEstado}
+              <br />
+              {endereco.cep && `CEP: ${endereco.cep}`}
+            </address>
+          ) : (
+            <p>Informações de endereço em breve.</p>
+          )}
+        </Cartao>
 
-    <address>
-      {empresa.contato.endereco.logradouro},
-      {empresa.contato.endereco.complemento}<br />
-      {empresa.contato.endereco.bairro}<br />
-      {empresa.contato.endereco.cidadeEstado}<br />
-      CEP: {empresa.contato.endereco.cep}
-    </address>
-  </section>
+        <Cartao>
+          <h2>Canais Digitais</h2>
 
-  <section>
-    <h2>Canais Digitais</h2>
+          {temEmail ? (
+            <p>
+              <strong>E-mail:</strong>
+              <a href={`mailto:${empresa.contato.email}`}>
+                {empresa.contato.email}
+              </a>
+            </p>
+          ) : (
+            <p>E-mail em breve.</p>
+          )}
 
-    <p>
-      <strong>E-mail:</strong>
-      <a href={`mailto:${empresa.contato.email}`}>
-        {empresa.contato.email}
-      </a>
-    </p>
-
-    <p>
-      <strong>Telefone:</strong> {empresa.contato.telefone}
-    </p>
+          {temTelefone ? (
+            <p>
+              <strong>Telefone:</strong>
+              {empresa.contato.telefone}
+            </p>
+          ) : (
+            <p>Telefone em breve.</p>
+          )}
+        </Cartao>
+      </div>
+    </div>
   </section>
 </LayoutBase>
+
+<style>
+  .cabecalho-secao {
+    margin-bottom: 3rem;
+  }
+
+  .cabecalho-secao p {
+    font-size: 1.125rem;
+    color: var(--cor-texto-secundario);
+    max-width: 700px;
+  }
+
+  .grid-contato {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .grid-contato h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--cor-secundaria);
+  }
+
+  address {
+    font-style: normal;
+    line-height: 1.8;
+  }
+
+  .grid-contato p {
+    margin-bottom: 0.5rem;
+  }
+
+  .grid-contato p:last-child {
+    margin-bottom: 0;
+  }
+</style>

@@ -5,28 +5,69 @@ import { empresa } from '../data/empresa.js';
 const anoAtual = new Date().getFullYear();
 ---
 
-<footer>
-  <h2>{empresa.nome}</h2>
+<footer class="rodape">
+  <div class="faixa-topo"></div>
 
-  <p>
-    &copy; {anoAtual} {empresa.nome}. Todos os direitos reservados.
-  </p>
+  <div class="container rodape-container">
+    <div class="rodape-marca">
+      <h2>{empresa.nome}</h2>
+      <p>{empresa.slogan}</p>
+      <small>
+        &copy; {anoAtual} {empresa.nome}.
+        Todos os direitos reservados.
+      </small>
+    </div>
 
-  <p>{empresa.contato.endereco.logradouro}</p>
+    <div class="rodape-contato">
+      <h3>Contato</h3>
 
-  <p>
-    {empresa.contato.endereco.complemento} -
-    {empresa.contato.endereco.bairro}
-  </p>
+      {empresa.contato.email && (
+        <p>
+          <a href={`mailto:${empresa.contato.email}`}>
+            {empresa.contato.email}
+          </a>
+        </p>
+      )}
 
-  <p>
-    {empresa.contato.endereco.cidadeEstado} -
-    CEP: {empresa.contato.endereco.cep}
-  </p>
-
-  <a href={`mailto:${empresa.contato.email}`}>
-    {empresa.contato.email}
-  </a>
-
-  <p>{empresa.contato.telefone}</p>
+      {empresa.contato.telefone && (
+        <p>{empresa.contato.telefone}</p>
+      )}
+    </div>
+  </div>
 </footer>
+
+<style>
+  .rodape {
+    background: var(--cor-primaria);
+    color: white;
+    margin-top: auto;
+  }
+
+  .faixa-topo {
+    height: 4px;
+    background: var(--degrade-marca);
+  }
+
+  .rodape-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .rodape h2,
+  .rodape h3 {
+    color: white;
+  }
+
+  .rodape p,
+  .rodape small {
+    color: var(--cor-texto-invertido-suave);
+  }
+
+  .rodape-contato a {
+    color: white;
+  }
+</style>
